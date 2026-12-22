@@ -4,7 +4,7 @@ Edenia is a private, gentle space to plan, track habits, take notes and reflect,
 
 > *Feel at home in your life.*
 
-**🌐 Live:** [samcodex-405.github.io/edenia](https://samcodex-405.github.io/edenia/)
+**🌐 Live:** [samcodex-405.github.io/edenia](https://samcodex-405.github.io/edenia/v1/)
 
 ## Why Edenia?
 
@@ -80,8 +80,7 @@ edenia/
 ## Getting started
 
 Version 1 has no build step.
-
-**Try it online:** open the [live site](https://samcodex-405.github.io/edenia/).
+**Try it online:** open the [live site](https://samcodex-405.github.io/edenia/v1/).
 
 **Or run it locally:**
 
