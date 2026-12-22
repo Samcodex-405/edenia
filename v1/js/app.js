@@ -1,3 +1,5 @@
+// ----- Welcome message -----
+
 // List of welcome messages
 const messages = [
   "Welcome back. Your garden waited for you.",
@@ -15,14 +17,36 @@ const welcomeParagraph = document.getElementById("welcome");
 // Show the chosen message
 welcomeParagraph.textContent = messages[randomIndex];
 
-// --- Add a habit ---
+// ----- Habits -----
+
 // Find the input, button and list on the page
 const habitInput = document.getElementById("habit-input");
 const addButton = document.getElementById("add-habit");
 const habitList = document.getElementById("habit-list");
 
-// All habits live here
-const habits = [];
+// Name used to store habits in the browser
+const STORAGE_KEY = "edenia-habits";
+
+// Save habits to the browser
+function saveHabits() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+}
+
+// Load habits from the browser
+function loadHabits() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  // First visit: nothing saved yet
+  if (saved === null) {
+    return [];
+  }
+
+  // Turn the saved text back into an array
+  return JSON.parse(saved);
+}
+
+// All habits live here, loaded from the browser
+const habits = loadHabits();
 
 // Today's date as text, like "2026-12-04"
 function getToday() {
@@ -59,7 +83,8 @@ function renderHabits() {
         });
       }
 
-      // Redraw so the page matches the data
+      // Save the change, then redraw
+      saveHabits();
       renderHabits();
     });
 
@@ -86,8 +111,11 @@ addButton.addEventListener("click", function () {
   // Create the habit and store it
   habits.push({ id: Date.now(), name: habitName, doneDates: [] });
 
+  // Save, clear the input, then redraw
+  saveHabits();
   habitInput.value = "";
-
-  // Draw the updated list
   renderHabits();
 });
+
+// Show saved habits when the page loads
+renderHabits();
