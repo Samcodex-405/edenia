@@ -4,6 +4,8 @@ Edenia is a private, gentle space to plan, track habits, take notes and reflect,
 
 > *Feel at home in your life.*
 
+**🌐 Live:** [samcodex-405.github.io/edenia](https://samcodex-405.github.io/edenia/)
+
 ## Why Edenia?
 
 The name comes from the Garden of Eden: a first home, a private garden where nothing is rushed and nothing is hidden. The *-ia* ending makes it a place, a small world of your own.
@@ -12,13 +14,24 @@ Edenia is also my full-stack learning project. I am building it in stages, from 
 
 ## Status
 
-🚧 **Work in progress.** Currently building **version 1** (plain HTML, CSS and JavaScript, with data saved in the browser).
+🚧 **Work in progress.** Currently building **version 1** (plain HTML, CSS and JavaScript). You can already add habits and tick them off for today. Saving data in the browser is next.
 
 ## MVP (first milestone)
 
 - **Habits with streaks:** add habits, tick them off each day, and see how many days in a row you have done them.
 - **Simple notes:** write quick notes and keep them in a list.
 - **In-app reminders:** set a reminder and get a pop-up when the time comes.
+
+Progress so far:
+
+- [x] Set up the v1 files
+- [x] Show a random welcome message
+- [x] Add a habit
+- [x] Tick a habit as done for today
+- [ ] Save habits in the browser
+- [ ] Show the streak count
+- [ ] Add simple notes
+- [ ] Add an in-app reminder
 
 See [docs/mvp-plan.md](docs/mvp-plan.md) for the task breakdown. Progress is tracked in the [Issues](../../issues) tab.
 
@@ -58,6 +71,7 @@ edenia/
 │   │   └── styles.css
 │   └── js/
 │       └── app.js
+├── index.html        (redirects the live site to v1)
 ├── README.md
 ├── .gitignore
 └── LICENSE
@@ -66,6 +80,10 @@ edenia/
 ## Getting started
 
 Version 1 has no build step.
+
+**Try it online:** open the [live site](https://samcodex-405.github.io/edenia/).
+
+**Or run it locally:**
 
 1. Clone the repo:
    ```bash
@@ -83,7 +101,7 @@ Version 1 has no build step.
 
 ## Author
 
-**Shaniz Ann Mumbua (Shann)**, web developer in the making, based in Nairobi, Kenya.
+**Shaniz Ann Mumbua (Yueren)**, web developer in the making, based in Nairobi, Kenya.
 
 ## License
 
