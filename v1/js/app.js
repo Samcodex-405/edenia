@@ -48,9 +48,33 @@ function loadHabits() {
 // All habits live here, loaded from the browser
 const habits = loadHabits();
 
-// Today's date as text, like "2026-12-04"
+// Turn any date into text, like "2026-12-04"
+function formatDate(date) {
+  return date.toLocaleDateString("en-CA");
+}
+
+// Today's date as text
 function getToday() {
-  return new Date().toLocaleDateString("en-CA");
+  return formatDate(new Date());
+}
+
+// Count how many days in a row a habit has been done
+function getStreak(habit) {
+  let streak = 0;
+  const day = new Date();
+
+  // If today isn't ticked yet, start from yesterday
+  if (!habit.doneDates.includes(formatDate(day))) {
+    day.setDate(day.getDate() - 1);
+  }
+
+  // Keep going back while the day is in the done dates
+  while (habit.doneDates.includes(formatDate(day))) {
+    streak++;
+    day.setDate(day.getDate() - 1);
+  }
+
+  return streak;
 }
 
 // Draw all habits on the page
@@ -92,9 +116,17 @@ function renderHabits() {
     const label = document.createElement("span");
     label.textContent = " " + habit.name;
 
-    // Put checkbox and name in the list item, then add it to the list
+    // Streak count (hidden when it is 0)
+    const streakLabel = document.createElement("span");
+    const streak = getStreak(habit);
+    if (streak > 0) {
+      streakLabel.textContent = "  🌱 " + streak + (streak === 1 ? " day" : " days");
+    }
+
+    // Put everything in the list item, then add it to the list
     item.appendChild(checkbox);
     item.appendChild(label);
+    item.appendChild(streakLabel);
     habitList.appendChild(item);
   });
 }
